@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Classical optima in Bolduc and Jennings's coloring game beyond the binary case of Ambainis et al.},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Classical nonlocal games; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Classical optima in Bolduc and Jennings's coloring game\\ beyond the binary case of Ambainis et al.}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Extending the binary analysis of Ambainis et al.\ (2011, Theorem~6),
+we answer the classical open problem of Bolduc and Jennings
+(arXiv:2611.19002v1, \S5.1, p.~28) by reducing the optimum for
+$2\le m<n$ and $0<p<2/(m+2)$ to two scores.
+Their crossing gives the exact synchrony threshold. We classify all
+optimal classical strategies and show that the best synchronous quantum
+value requires exactly $\log_2(m/\gcd(n,m))$ ebits for $p<1$.
+Real orthogonal measurements suffice.
+\end{abstract}
+
+\section{Two choices for the players}
+Alice and Bob each receive a vertex of $K_n$. Without communicating they
+return colors from $[m]=\{0,\ldots,m-1\}$. They win by matching colors
+on equal inputs and giving different colors otherwise. Each ordered pair $(x,y)$
+has probability $p/n$ if $x=y$ and $(1-p)/(n(n-1))$ otherwise
+\cite[\S1.2, p.~3]{BJ}. These weights sum to $p+(1-p)=1$.
+Under ``Open Problems'' Bolduc and Jennings write
+``nor have we found a closed form for the classical optimum when
+$p<\frac{2}{m+2}$'' \cite[\S5.1, p.~28]{BJ}.
+
+Bolduc and Jennings proved that a balanced synchronous coloring is
+optimal classically for $p\ge 2/(m+2)$ and gave an $O(n^2/m)$ search
+for $m\ge3$ \cite[Theorem~3.3.2 and \S3.4]{BJ}. We eliminate the search
+by varying the number of agreements on two colors while keeping all
+other common counts fixed. The two-color case is the EQUAL-EQUAL game of
+Ambainis et al.\ \cite[\S4.1]{A}. Their Theorem~6 gives the binary
+bound used below at the crossing distribution (1) of that paper.
+
+Write $B_h(u)$ for the sum of squares of $h$ nonnegative integer parts
+of $u$ differing by at most one. Thus $B_0(0)=0$ and, for $h>0$,
+\[
+ B_h(u)=hq^2+(2q+1)r,\qquad u=hq+r,\quad 0\le r<h .
+\]
+This is the minimum sum of squares. Moving one unit from $a$ to $b$
+when $a\ge b+2$ decreases the sum by $2(a-b-1)$, so every minimum is balanced.
+
+\begin{theorem}\label{main}
+Let $2\le m<n$ and $0\le p<1$. Put
+\[
+ t=\frac{p(n-1)}{1-p},\quad s=1+t,\quad d=m-2,\quad
+ u_*=\min\{n,d\lceil t/2\rceil\}.
+\]
+The greatest classical winning probability is
+\begin{equation}\label{value}
+ 1-p+\frac{1-p}{n(n-1)}
+ \max\bigl\{sn-B_m(n),\;su_*-B_d(u_*)\bigr\}.
+\end{equation}
+Both scores in the maximum are attained by deterministic strategies.
+\end{theorem}
+
+\section{Why two scores suffice}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fixing all shared and private random choices in advance gives two maps
+$A,B:[n]\to[m]$. Since the choices are independent of the inputs,
+randomized play averages the values of such pairs. Conversely the players
+can sample any pair jointly before play.
+
+Let $a_i,b_i$ count the inputs assigned color $i$ by $A,B$, respectively.
+In the notation of \cite[\S\S2.1, 3.1]{BJ}, write
+\[
+ \xi=\#\{x:A(x)=B(x)\},\qquad
+ \mu=\#\{(x,y):A(x)=B(y)\}=\sum_i a_i b_i .
+\]
+There are $\xi$ diagonal wins and $\mu-\xi$ off-diagonal losses.
+Thus the probability of winning is $1-p+(1-p)\nu/(n(n-1))$, where
+$\nu=s\xi-\mu$.
+
+A synchronous strategy always agrees on equal inputs, so every pair
+of maps used with positive probability is identical on both sides.
+For such a pair $\xi=n$ and $\mu=\sum_i a_i^2\ge B_m(n)$.
+Identical balanced maps attain the best synchronous score $sn-B_m(n)$.
+For the second score we use the classical form of Bolduc and Jennings's
+two-reserved-color construction \cite[\S3.4 and \S4.5, p.~25]{BJ}.
+On $u$ vertices use identical balanced maps into
+$d$ colors, and on all others let Alice always use one reserved color
+and Bob the other. Only the common block contributes collisions, giving
+$F(u)=su-B_d(u)$. When $d=0$ only $u=0$ is allowed. For $d>0$,
+adding a vertex to a smallest class gives
+\[
+ F(u+1)-F(u)=t-2\lfloor u/d\rfloor .
+\]
+This is positive before $u_*$ and nonpositive thereafter for $u<n$.
+Thus $F(u_*)$ is attainable and maximal in this family, including ties.
+
+For the upper bound, put $c_i=\min(a_i,b_i)$ as in the overlap argument
+of \cite[Lemma~3.4.1]{BJ}. We have $\xi\le\sum_i c_i$.
+The two lists $a_i-c_i$ and $b_i-c_i$ have disjoint supports and the
+same sum $k=n-\sum_i c_i$. If $k=0$, then $\mu=\sum_i c_i^2\ge B_m(n)$,
+which gives the first bound even if the maps disagree.
+
+Suppose $k>0$. Choose a color minimizing $c_i$ on each support and
+denote the two common counts by $a,b$. The colors are distinct.
+Let $S,E$ be the sum and sum of squares of the other $d$ counts.
+Set $C=a+b$ and $R=n-S=C+k$. Expanding the products $a_i b_i$ gives
+\[
+ \mu=\sum_i c_i^2+\sum_i c_i(a_i-c_i)+\sum_i c_i(b_i-c_i)
+ \ge E+a^2+b^2+kC .
+\]
+Since $\xi\le S+C$, it follows that
+$\nu\le sS-E+(s-R)C+2ab$.
+Put $H=\lfloor R/2\rfloor\lceil R/2\rceil$. The integer gap $C<R$ gives
+\[
+ 4Rab\le RC^2\le C R(R-1)\le 4CH,
+ \qquad 4H=R^2-(R\bmod 2).
+\]
+As $R>0$ and $B_2(R)=R^2-2H$, we obtain
+\[
+ \nu\le sS-E+\frac{C}{R}\bigl(sR-B_2(R)\bigr).
+\]
+This interpolates between $sS-E\le F(S)$ and $sn-E-B_2(R)\le sn-B_m(n)$.
+Indeed, appending the two balanced parts of $R$ to the other $d$ counts
+gives $m$ parts of $n$. The larger score in \eqref{value} therefore bounds
+every pair and every mixture.
+\end{proof}
+
+\newpage
+\section{When does synchrony become optimal?}
+The second sentence of \cite[\S5.1]{BJ} asks for the transition.
+We give the classical threshold, including equality.
+
+\begin{corollary}\label{cut}
+For $2\le m<n$ let $L=B_m(n)-n$ be the balanced off-diagonal
+collision count and put $d=m-2$. For $d=0$ put $\tau=L/n$.
+For $d>0$ set
+\[
+ J=\left\lceil\frac{2n-d-\sqrt{(2n-d)^2-4dL}}{2d}\right\rceil,
+ \qquad
+ \tau=\frac{L-dJ(J-1)}{n-dJ}.
+\]
+A synchronous classical optimum exists exactly for
+$p\ge p_c=\tau/(n-1+\tau)$, with $0\le p\le1$.
+At $p_c$ a nonsynchronous strategy is also optimal.
+\end{corollary}
+
+\begin{proof}
+The best synchronous score is $nt-L$, with $L>0$ since $n>m$.
+For $d=0$ the competing score is zero, giving the stated crossing.
+For $d>0$ let $D(t)=nt-L-\max_{0\le u\le n}F(u)$, over integral $u$.
+It is nondecreasing as the minimum of affine functions of slopes $n-u$.
+At $t=2j$ for integers $0\le j\le h=\lfloor n/d\rfloor$, we can take $u=dj$.
+Thus
+\[
+ D(2j)=Q(j),\qquad Q(z)=(2n-d)z-dz^2-L .
+\]
+We have $Q(0)<0$ and, writing $n=dh+r$ with $0\le r<d$,
+$Q(h)=B_d(n)-B_m(n)>0$. Indeed a balanced $d$-part split has a
+part of size at least two. Splitting it and padding with zeros strictly
+decreases the sum of squares. Hence the smaller root lies in $(0,h)$,
+and its ceiling $J$ satisfies $Q(J-1)<0\le Q(J)$.
+On $[2(J-1),2J]$ the maximizing block can be taken to have size $dJ$
+throughout, by the forward differences, including a tie at the left end.
+Consequently
+\[
+ D(t)=(n-dJ)t-L+dJ(J-1).
+\]
+The sign change forces $n-dJ>0$ and gives the stated zero $\tau$.
+The block leaves at least one vertex for distinct colors, so the tie
+is genuine. Solving $t\ge\tau$ gives the claim for $p<1$.
+At $p=1$ identical maps win surely.
+\end{proof}
+
+\begin{corollary}\label{rigid}
+For $2\le m<n$, $d=m-2$ and $0<p<1$ every optimal deterministic pair is either identical and
+balanced or agrees on a balanced block of $u<n$ inputs in $d$ colors
+and uses two distinct fixed reserved colors elsewhere. Each form is
+optimal exactly when its score equals the maximum in \eqref{value}.
+Randomized optima are precisely mixtures of such optimal pairs.
+\end{corollary}
+\begin{proof}
+Equality requires $\xi=\sum c_i$ since $s>0$. For $k=0$ this forces
+identical maps and then balance. For $k>0$ and $C>0$ we have $R\ge2$
+and $R(R-1)<4H$, making the interpolation strict. Hence $C=0$.
+Equality forces $E=B_d(S)$, $F(S)=F(u_*)$ and both residual sums
+weighted by $c_i$ to vanish. If $d>0$, positive increments up to $d$
+force $S\ge d$, so all $d$ balanced counts are positive. Only the two
+zero counts remain for disjoint nonempty supports, also when $d=0$.
+The characterization now follows by averaging.
+\end{proof}
+
+For example, $n=5,m=3$ gives $L=4$, $J=1$ and $p_c=1/5$,
+below the sufficient bound $2/5$.
+At $p=0$ optimal tables may agree on each color used in common
+at just one input, with no other uses of that color. Indeed, this condition
+is necessary and sufficient to avoid all off-diagonal collisions.
+At $p=1$ precisely identical maps win surely.
+
+\newpage
+\section{Arbitrary input laws}
+\begin{corollary}\label{worst}
+For $2\le m<n$, let $p_c$ be the first diagonal mass admitting a
+synchronous classical optimum and put $\tau=p_c(n-1)/(1-p_c)$.
+The minimum optimal classical probability over all laws on ordered
+pairs equals the minimum of \eqref{value} at $p_c$ and the points
+$p=2j/(n-1+2j)$ for integers $j$ with $0\le 2j\le\tau$.
+A mixture of at most two optimal table pairs at a minimizing point,
+each subjected to a uniform common permutation of inputs, guarantees
+this probability against every law.
+\end{corollary}
+\begin{proof}
+On the symmetric laws each pair gives an affine function of $p$.
+Below $p_c$ the maximizing block changes only at the listed even
+values of $t$, and above it the synchronous line increases.
+Both endpoints give one, and no pair wins surely in the interior
+since that requires an injection. At an interior minimum of the
+upper envelope the active slopes bracket zero, so a mixture of at
+most two active lines is constant. A uniform permutation sends
+each fixed pair uniformly to its diagonal or off-diagonal class.
+Thus the mixture achieves that constant even pointwise. The minimizing
+symmetric law gives the reverse bound.
+\end{proof}
+
+\section{The binary game}
+For $m=2$ and $p=1/n$, we have $t=1$ and compare $2n-B_2(n)$
+with zero. This gives $7/9$ for $n=3$ and $1-1/n$ for $n\ge4$
+since $B_2(n)\ge n^2/2$, recovering \cite[Theorem~5.5]{C}.
+
+
+In \cite[Theorems 6--8]{A}, $\alpha=p/n$ and
+$\beta=(1-p)/(n(n-1))$ are the individual pair weights and the
+payoff is twice the win probability minus one. With $R$ inputs,
+equation (1) there gives $\alpha/\beta=(B_2(R)-R)/R$.
+For $R\ge3$, take common classes $a,b$ and opposite constants on
+the rest. The loss bound in their proof of Theorem~6 reads
+\[
+ (R-C)\alpha+((R-1)C-2ab)\beta\ge R\alpha,
+\]
+exactly $Rab\le CH$. The direct proof above also gives strictness
+for $0<C<R$.
+
+\begin{corollary}\label{binary}
+For two colors, $n\ge3$ inputs and $0\le p\le1$, the unrestricted quantum value is
+\[
+ \max\{1-p,\,1-(1-p)(n-2)/(2(n-1))\}.
+\]
+Synchrony is optimal exactly for $p\ge p_q=(n-2)/(3n-4)$.
+The classical synchrony threshold $p_c$ equals $p_q$ for even $n$
+and $(n-1)/(3n-1)$ for odd $n$.
+The values for even $n$ and for all $n$ when $p\le p_q$ are due to
+Ambainis et al.\ \cite[Theorem~8, p.~8]{A}.
+For odd $n$ there is a quantum advantage exactly for $p_q<p<1$.
+\end{corollary}
+\begin{proof}
+The upper bound is \cite[Theorem~8]{A}, including its upper estimate
+for odd $n$. Opposite constants give the first term. The second is the
+synchronous value \cite[Theorem~4.3.2]{BJ}, also obtained by reweighting
+\cite[Theorem~5.5(3)]{C} since equal inputs win surely.
+For $n=3$ see also \cite[Theorems 5.3--5.4]{H}, where the edge mass
+is our $1-p$. Equating the two terms gives $p_q$. Substitution of
+$B_2(n)=(n^2+(n\bmod 2))/2$ into Corollary~\ref{cut}
+gives the classical thresholds. The synchronous classical probability
+falls short of the quantum one by $(1-p)(n\bmod 2)/(2n(n-1))$,
+which proves the comparison.
+\end{proof}
+
+In particular $n=3$, $p=1/3$ gives $7/9<5/6$ as in
+\cite[Theorem~5.5]{C}. This corrects the blanket no-advantage
+statement in \cite[slide~12, item~3]{V}.
+
+\begin{corollary}
+For two colors and $n\ge3$ inputs the minimum optimal winning
+probabilities over all input laws are $1-p_c$ classically and $1-p_q$
+quantumly, where $p_q=(n-2)/(3n-4)$ and $p_c$ equals $p_q$ for
+even $n$ and $(n-1)/(3n-1)$ for odd $n$.
+\end{corollary}
+\begin{proof}
+Both envelopes have their minima where the decreasing and increasing
+lines meet. The permutation argument of Corollary~\ref{worst}
+also applies to the two quantum strategies. This recovers
+\cite[Theorem~6]{A} and makes the quantum comparison in
+\cite[Theorem~7]{A} exact for odd $n$ as well.
+\end{proof}
+
+\section{Real measurements and the cost of synchrony}
+We use the finite-dimensional pure states and projective measurements
+of \cite[\S4]{BJ}. Entanglement means the base-two entropy of either
+reduced state. Now $\xi,\mu$ sum the probabilities of equal outputs
+over diagonal pairs and over all pairs respectively, so the same score
+formula holds by linearity.
+
+\begin{theorem}\label{cost}
+For $2\le m<n$ and $0\le p<1$, attaining the best synchronous value under the
+synchrony constraint costs exactly $\log_2 D$ ebits, where
+$D=m/\gcd(n,m)$. Real orthogonal measurements suffice both at
+this cost and with the original $\log_2 m$ ebits.
+The same minimum holds without the constraint when $s=1+p(n-1)/(1-p)\ge 2n/m$.
+\end{theorem}
+
+The collision lower bound $\mu\ge n^2/m$ for synchronous strategies
+reproves Bolduc and Jennings's Theorem~4.3.1 \cite[p.~17]{BJ} in finite
+dimension. Its equality condition gives the entropy bound.
+
+\begin{proof}
+First consider $N$ inputs and $M\le N$ colors. Center the Fourier
+frequencies of \cite[\S4.1]{BJ} by taking
+\[
+ v_{xa}(j)=M^{-1/2}\exp\!\left(2\pi i(j-(M-1)/2)(x/N+a/M)\right),
+ \quad x\in[N],\ a,j\in[M].
+\]
+For fixed $x$ the vectors form an orthonormal basis by summing
+$M$th roots of unity. Every inner product is real since terms with
+indices $j,M-1-j$ are conjugate. Thus in the basis for $x=0$ all
+coordinates are real. For each $a$ we have
+$\sum_x v_{xa}v_{xa}^*=(N/M)I$ since nonzero frequency differences
+are integers of magnitude less than $N$. Write $e_j=v_{0j}$.
+Both players measure in these real bases and share the state
+\[
+ \psi=M^{-1/2}\sum_{j=0}^{M-1} e_j\otimes e_j .
+\]
+In this $x=0$ basis the coordinates are real, so the amplitude for $a,b$ is
+\[
+ M^{-1/2}\sum_j\langle v_{xa},e_j\rangle\langle v_{yb},e_j\rangle
+ =M^{-1/2}\langle v_{xa},v_{yb}\rangle .
+\]
+Squaring gives synchrony and summing over $y$ for fixed
+$x,a=b$ gives $N/M^2$, hence $\mu=N^2/M$.
+
+Take $(N,M)=(n,m)$, or partition inputs and colors into $g=\gcd(n,m)$
+corresponding groups of sizes $N=n/g$, $M=D$. In the latter case
+reuse one state, outputting a color in the input's group. Different
+groups cannot collide, so $\mu=gN^2/D=n^2/m$ again.
+
+For necessity write the shared unit state in Schmidt bases with
+coefficient matrix $T$ diagonal and nonnegative, padding by zeros.
+For each input $x$ and color $a$, let $P_{xa},Q_{xa}$ denote the
+local projections. Synchrony implies
+$(P_{xa}\otimes I)\psi=(I\otimes Q_{xa})\psi$ since both sides equal
+$(P_{xa}\otimes Q_{xa})\psi$. Thus $P_{xa}T=TQ_{xa}^{\mathsf T}$.
+Multiplying by $T$ and using the adjoint gives
+$P_{xa}T^2=T^2P_{xa}$, as in \cite[proof of Theorem~3.10]{K}.
+Writing $\rho=T^2$ and $S_a=\sum_x P_{xa}$, we get
+\[
+ \mu=\sum_a\operatorname{Tr}(\rho S_a^2)
+ =n^2/m+\sum_a\operatorname{Tr}\bigl(\rho(S_a-(n/m)I)^2\bigr).
+\]
+Indeed the collision terms are inner products of the projected
+states above, and $\sum_a S_a=nI$. Thus the constructions minimize
+$\mu$, which synchrony requires for optimality at $p<1$.
+Equality forces $S_a=(n/m)I$ on each positive eigenspace of $\rho$.
+On such a space of dimension $r$, each $P_{xa}$ restricts to a
+projection. Taking traces gives $rn/m\in\mathbb Z$, hence $D\mid r$.
+Every positive eigenvalue is at most $1/D$ since the trace is one,
+giving entropy at least $\log_2 D$.
+
+Finally \cite[Theorem~4.4.3]{BJ} gives $\mu\ge\xi^2/m$ without
+synchrony. For $s\ge2n/m$, $sz-z^2/m$ is strictly increasing on
+$[0,n]$. Every optimum therefore has $\xi=n$ and $\mu=n^2/m$.
+\end{proof}
+
+\newpage
+\begin{corollary}
+For $m=2$, $n\ge3$ and $0\le p\le1$, the least entanglement entropy
+of a pure state attaining the unrestricted optimum is one ebit for odd
+$n$ and $(n-2)/(3n-4)<p<1$, and zero otherwise.
+\end{corollary}
+\begin{proof}
+Above the crossing, any optimum with $\xi<n$ would beat the
+synchronous score at the crossing by its smaller slope in $s$.
+Apply Theorem~\ref{cost}. At and below the crossing opposite constants
+suffice, and for $p=1$ identical constants suffice.
+\end{proof}
+
+For $m\ge3$, the unrestricted quantum optimum and its synchrony
+threshold below $s=2n/m$ are left undetermined in general.
+
+\paragraph{Scope.}
+The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/Quantum/Information/ColoringGames/BolducJenningsClassicalValue.lean}{\texttt{BolducJenningsClassicalValue.result}}
+proves \eqref{value} for $0<p<2/(m+2)$ over the full simplex of table pairs,
+both score attainments and normalization. The proof above covers the
+larger interval and Corollary~\ref{cut}. The remaining results have written proofs.
+The program \texttt{check.py} at the root of the accompanying source archive
+checks the classical formulas on finite sets of tables and sizes.
+
+\begin{thebibliography}{9}
+\bibitem{A} A. Ambainis, A. Ba\v{c}kurs, K. Balodis, A. \v{S}ku\v{s}kovniks,
+J. Smotrovs and M. Virza, \emph{Worst case analysis of non-local games}
+(2011). \href{https://arxiv.org/abs/1112.2856v1}{arXiv:1112.2856v1}.
+\bibitem{BJ} W. Bolduc and M. Jennings, \emph{Quantum Coloring Games on
+Complete Graphs} (2026). \href{https://arxiv.org/abs/2611.19002v1}{arXiv:2611.19002v1}.
+\bibitem{C} D. Cui, L. Man\v{c}inska, S. S. Nezhadi and D. E. Roberson,
+\emph{Quantum Perfect Matchings} (2025).
+\href{https://arxiv.org/abs/2502.05136v1}{arXiv:2502.05136v1}.
+\bibitem{H} J. W. Helton, H. Mousavi, S. S. Nezhadi, V. I. Paulsen
+and T. B. Russell, \emph{Synchronous Values of Games} (2023).
+\href{https://arxiv.org/abs/2109.14741v2}{arXiv:2109.14741v2}.
+\bibitem{K} S.-J. Kim, V. Paulsen and C. Schafhauser,
+\emph{A synchronous game for binary constraint systems} (2017).
+\href{https://arxiv.org/abs/1707.01016v1}{arXiv:1707.01016v1}.
+\bibitem{V} M. Virza, \emph{Da\v{z}u kvantu sp\=e\c{l}u anal\={\i}ze},
+\href{https://www.madars.org/projects/qgames/qgames.pdf\#page=30}{slides},
+University of Latvia, 6 June 2011.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

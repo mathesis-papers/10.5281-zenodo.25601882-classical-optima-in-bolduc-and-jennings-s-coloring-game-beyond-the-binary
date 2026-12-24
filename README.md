@@ -5,13 +5,15 @@
 Extending the binary analysis of Ambainis et al. (2011, Theorem 6), we answer the classical open problem of Bolduc and Jennings (arXiv:2611.19002v1, §5.1, p. 28) by reducing the optimum for 2 ≤ m < n and 0 < p < 2/(m+2) to two scores. Their crossing gives the exact synchrony threshold. We classify all optimal classical strategies and show that the best synchronous quantum value requires exactly log₂(m/gcd(n,m)) ebits for p < 1. Real orthogonal measurements suffice.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25601883](https://doi.org/10.5281/zenodo.25601883)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25601882](https://doi.org/10.5281/zenodo.25601882)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [bolduc-jennings-2026-low-diagonal-classical-coloring](https://mathesis-omega-research.apps.chrono-ai.fun/papers/bolduc-jennings-2026-low-diagonal-classical-coloring?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Classical optima in Bolduc and Jennings's coloring game beyond the binary case of Ambainis et al.. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/bolduc-jennings-2026-low-diagonal-classical-coloring?version=3
+Haobo Ma, Wenlin Zhang (2026). Classical optima in Bolduc and Jennings's coloring game beyond the binary case of Ambainis et al.. Mathesis, version 3. https://doi.org/10.5281/zenodo.25601883
 
 ## Statement progress
 
